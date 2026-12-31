@@ -1,56 +1,15 @@
-# ITI | House Price Prediction
+# ITI House Price Prediction — Full Browser Deployment
 
-A complete machine-learning graduation project for estimating Indian apartment listing prices from property characteristics.
+Original React property estimator, with the complete original location list and property inputs. Uses all 120 trees from the trained Random Forest, fitted imputation and scaling, one-hot encoders and the inverse log-target transform. No backend or API key is required.
 
-## Features
+Choose from 17 fictional properties, enter details manually, view real model estimates and access the original evaluation report.
 
-- Apartment price prediction in INR using all original property attributes.
-- Full location catalog, input validation, sample listings and prediction results.
-- FastAPI inference API with trained scikit-learn pipeline.
-- Data cleaning, feature engineering, grouped cross-validation, model comparison and holdout evaluation.
-- Public showcase running the same fitted Random Forest directly in the browser.
+Vercel: production branch `frontend-deploy`, root `.`, framework Vite, build `npm run build`, output `dist`.
 
-## Technology
+```bash
+npm ci
+npm run build
+npm run preview -- --host 127.0.0.1 --port 4862
+```
 
-| Component | Stack |
-| --- | --- |
-| Frontend | React, TypeScript, Vite, React Router |
-| Backend | Python, FastAPI, Pydantic |
-| Machine learning | scikit-learn, pandas, NumPy, joblib |
-| Model | 120-tree Random Forest, log-target transformation |
-| Deployment | Vercel, portable browser inference |
-
-## Model evaluation
-
-| Evaluation | MAE | RMSE | R² |
-| --- | ---: | ---: | ---: |
-| Cross-validation | ₹ 31.60 lakh | ₹ 687.95 lakh | 0.034 |
-| Held-out data | ₹ 26.70 lakh | ₹ 98.39 lakh | 0.611 |
-
-The model was trained on 52,073 listings and evaluated on 13,016 holdout listings. The original report documents the effects of extreme prices and the limitations of advertised listing prices.
-
-## Repository branches
-
-| Branch | Contents |
-| --- | --- |
-| [main](../../tree/main) | Project overview |
-| [frontend](../../tree/frontend) | Original React source |
-| [backend](../../tree/backend) | FastAPI service, tests, documentation and original trained model artifact |
-| [ai](../../tree/ai) | Dataset preparation, feature engineering, training, evaluation and fitted model |
-| [frontend-deploy](../../tree/frontend-deploy) | Full real-model browser demo with sample properties and evaluation report |
-
-## Try the public demo
-
-The browser deployment includes the actual fitted forest, all property fields, the location list and 17 sample properties. Compare the New Delhi reference estimate with the saved model metrics. No API key or server is required for the showcase.
-
-Vercel settings: branch `frontend-deploy`, root `.`, framework Vite, build `npm run build`, output `dist`.
-
-## Run the complete application
-
-Combine the backend branch's workspace layout with the frontend branch under `repo/frontend/` and the deployment branch under `front-deploy/`. The backend will reconstruct the original trained weights from the model chunks if necessary. The original model checksum is provided with the parts.
-
-The raw Kaggle dataset and intermediate training data remain local. The AI branch includes training scripts, manifests and evaluation results for reproduction.
-
-## العربية
-
-مشروع ITI لتقدير سعر الشقق في الهند باستخدام نموذج Random Forest، مع واجهة إدخال وتوقع، وواجهة FastAPI، ومراحل تنظيف البيانات وتدريب وتقييم النموذج. نسخة العرض تشغّل النموذج المدرب نفسه داخل المتصفح.
+Regenerate the portable inference model with `python scripts/export_browser_model.py ../repo/backend/models/house_price.pkl`.
