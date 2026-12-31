@@ -1,19 +1,22 @@
-/* TEMPORARY neutral values: the visual design is pending (frontend-architecture.md chapter 12).
-   Change the tokens in :root only; do not hard-code colours elsewhere. */
+/* Shared emerald and warm neutral color palette. */
 :root {
-  --color-bg: #f5f7fa;
-  --color-surface: #ffffff;
-  --color-text: #1d2733;
-  --color-text-muted: #5a6877;
-  --color-primary: #17365d;
+  --color-bg: #f3f1e8;
+  --color-surface: #fffef9;
+  --color-surface-soft: #eaf3ea;
+  --color-input: #ffffff;
+  --color-text: #1e3328;
+  --color-text-muted: #52665a;
+  --color-primary: #145c42;
+  --color-primary-hover: #0a4933;
   --color-primary-contrast: #ffffff;
-  --color-accent: #2a9d8f;
-  --color-error: #b42318;
-  --color-error-bg: #fdecea;
-  --color-border: #cfd8e0;
+  --color-accent: #227c59;
+  --color-highlight: #dceee0;
+  --color-error: #a12726;
+  --color-error-bg: #fce9e5;
+  --color-border: #c3d2c5;
   --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 32px;
   --radius-sm: 6px; --radius-md: 10px;
-  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.12);
+  --shadow-card: 0 4px 20px rgba(20, 92, 66, 0.09);
   --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
@@ -29,17 +32,20 @@ body { margin: 0; background: var(--color-bg); color: var(--color-text); font-fa
 .app-footer { text-align: center; padding: var(--space-4); color: var(--color-text-muted); font-size: 0.85rem; }
 
 .prediction-form, .result-card { background: var(--color-surface); border-radius: var(--radius-md); box-shadow: var(--shadow-card); padding: var(--space-5); }
-fieldset { border: 1px solid var(--color-border); border-radius: var(--radius-sm); margin: 0 0 var(--space-4); padding: var(--space-3) var(--space-4); }
+fieldset { background: var(--color-surface-soft); border: 1px solid var(--color-border); border-radius: var(--radius-sm); margin: 0 0 var(--space-4); padding: var(--space-3) var(--space-4); }
 legend { padding-inline: var(--space-2); font-weight: 600; color: var(--color-primary); }
 .form-group { margin-bottom: var(--space-3); display: flex; flex-direction: column; gap: var(--space-1); }
 label { font-weight: 500; }
-input, select { padding: var(--space-2) var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-sm); font: inherit; background: var(--color-surface); color: inherit; }
+input, select { padding: var(--space-2) var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-sm); font: inherit; background: var(--color-input); color: inherit; }
 input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--color-error); }
 .field-error { margin: 0; color: var(--color-error); font-size: 0.875rem; }
 .error-message { background: var(--color-error-bg); color: var(--color-error); border-radius: var(--radius-sm); padding: var(--space-3); margin-bottom: var(--space-4); }
 .disclaimer { color: var(--color-text-muted); font-size: 0.875rem; }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); padding: var(--space-3) var(--space-5); border-radius: var(--radius-sm); border: 1px solid transparent; font: inherit; font-weight: 600; cursor: pointer; }
+.btn--primary:hover:not(:disabled) { background: var(--color-primary-hover); }
+.btn--secondary:hover:not(:disabled) { background: var(--color-highlight); }
+input:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
 .btn:disabled { opacity: 0.6; cursor: not-allowed; }
 .btn--primary { background: var(--color-primary); color: var(--color-primary-contrast); width: 100%; }
 .btn--secondary { background: transparent; color: var(--color-primary); border-color: var(--color-primary); }
@@ -47,7 +53,7 @@ input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--co
 @keyframes spin { to { transform: rotate(360deg); } }
 
 .result-card { text-align: center; }
-.price-display { font-size: 2.5rem; font-weight: 700; color: var(--color-primary); margin: var(--space-4) 0; }
+.price-display { font-size: 2.5rem; font-weight: 700; color: var(--color-primary); margin: var(--space-4) 0; background: var(--color-highlight); border-radius: var(--radius-sm); padding: var(--space-4); }
 .details-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--space-3); text-align: start; margin: var(--space-5) 0; }
 .details-grid dt { font-size: 0.8rem; color: var(--color-text-muted); }
 .details-grid dd { margin: 0; font-weight: 600; }
