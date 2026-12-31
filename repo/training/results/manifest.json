@@ -1,0 +1,163 @@
+{
+  "random_state": 42,
+  "test_group_fraction": 0.2,
+  "rows_raw": 187531,
+  "rows_after_exact_deduplication": 68192,
+  "cleaning_rows": {
+    "start": 68192,
+    "has price": 65255,
+    "price > 0": 65255,
+    "has area": 65142,
+    "area in range": 65091
+  },
+  "rent_rows_excluded": 2,
+  "rows_train": 52073,
+  "rows_test": 13016,
+  "groups_train": 52054,
+  "groups_test": 13014,
+  "groups_with_multiple_rows": 15,
+  "groups_shared_across_train_and_test": 0,
+  "validation_folds": [
+    {
+      "fold": 0,
+      "rows": 10416,
+      "groups": 10411
+    },
+    {
+      "fold": 1,
+      "rows": 10415,
+      "groups": 10411
+    },
+    {
+      "fold": 2,
+      "rows": 10411,
+      "groups": 10411
+    },
+    {
+      "fold": 3,
+      "rows": 10418,
+      "groups": 10411
+    },
+    {
+      "fold": 4,
+      "rows": 10413,
+      "groups": 10410
+    }
+  ],
+  "training_missing_values": {
+    "floor_num": 2018,
+    "bathroom": 353,
+    "balcony": 14317,
+    "Furnishing": 946,
+    "Transaction": 49,
+    "Ownership": 18574,
+    "facing": 19997,
+    "bedroom_count": 10,
+    "total_floors": 2053,
+    "is_top_floor": 2053
+  },
+  "training_price_per_sqft_review": {
+    "carpet": {
+      "p01_inr_per_sqft": 2200.0,
+      "p99_inr_per_sqft": 37181.67,
+      "rows_below_p01": 290,
+      "rows_above_p99": 292
+    },
+    "super": {
+      "p01_inr_per_sqft": 1897.29,
+      "p99_inr_per_sqft": 22951.27,
+      "rows_below_p01": 229,
+      "rows_above_p99": 229
+    }
+  },
+  "target": "price_clean",
+  "feature_sets": {
+    "baseline": [
+      "location",
+      "area_sqft",
+      "floor_num",
+      "bathroom",
+      "balcony",
+      "Furnishing",
+      "Transaction",
+      "Ownership",
+      "facing"
+    ],
+    "bedrooms": [
+      "location",
+      "area_sqft",
+      "floor_num",
+      "bathroom",
+      "balcony",
+      "Furnishing",
+      "Transaction",
+      "Ownership",
+      "facing",
+      "bedroom_count"
+    ],
+    "area_type": [
+      "location",
+      "area_sqft",
+      "floor_num",
+      "bathroom",
+      "balcony",
+      "Furnishing",
+      "Transaction",
+      "Ownership",
+      "facing",
+      "bedroom_count",
+      "area_type"
+    ],
+    "missingness": [
+      "location",
+      "area_sqft",
+      "floor_num",
+      "bathroom",
+      "balcony",
+      "Furnishing",
+      "Transaction",
+      "Ownership",
+      "facing",
+      "bedroom_count",
+      "area_type",
+      "balcony_missing"
+    ],
+    "city_area": [
+      "location",
+      "area_sqft",
+      "floor_num",
+      "bathroom",
+      "balcony",
+      "Furnishing",
+      "Transaction",
+      "Ownership",
+      "facing",
+      "bedroom_count",
+      "area_type",
+      "balcony_missing",
+      "city_area_band"
+    ],
+    "building": [
+      "location",
+      "area_sqft",
+      "floor_num",
+      "bathroom",
+      "balcony",
+      "Furnishing",
+      "Transaction",
+      "Ownership",
+      "facing",
+      "bedroom_count",
+      "area_type",
+      "balcony_missing",
+      "city_area_band",
+      "total_floors",
+      "is_top_floor"
+    ]
+  },
+  "input_sha256": "ed1e6a1a2d1158f458cef164f7e977f2c32a1ee392ad218037c11851814ef1e3",
+  "output_sha256": {
+    "train.csv.gz": "3a2b5d5354e324c0880b3f7596263ee0103c028024afe36d04a1a5eab00b081e",
+    "test.csv.gz": "20916f9dc9844ae4991140d3ded9594fcb289625c86fb85d3d356e7494fc7c24"
+  }
+}
