@@ -1,0 +1,46 @@
+# ITI • House Price Prediction • Source map
+
+فهرس آلي للتصريحات وأجزاء المسارات في المصدر. قد يجمع الخادم البادئة ومسار الإجراء في وقت التشغيل. لا يشمل الفهرس التبعيات والمخرجات والملفات الثنائية.
+
+- [front-deploy/serve.py](<../../front-deploy/serve.py>) · `Handler` · `do_GET`
+- [front-deploy/src/App.tsx](<../../front-deploy/src/App.tsx>) · `App`
+- [front-deploy/src/constants.ts](<../../front-deploy/src/constants.ts>) · `Furnishing` · `Transaction` · `Ownership` · `Facing` · `AreaType`
+- [front-deploy/src/api/predictionClient.ts](<../../front-deploy/src/api/predictionClient.ts>) · `ApiError` · `fetchLocations` · `predictPrice`
+- [front-deploy/src/components/PredictionForm.tsx](<../../front-deploy/src/components/PredictionForm.tsx>) · `PredictionForm` · `handleChange` · `handleSubmit`
+- [front-deploy/src/pages/HomePage.tsx](<../../front-deploy/src/pages/HomePage.tsx>) · `HomePage`
+- [front-deploy/src/pages/NotFoundPage.tsx](<../../front-deploy/src/pages/NotFoundPage.tsx>) · `NotFoundPage`
+- [front-deploy/src/pages/ResultPage.tsx](<../../front-deploy/src/pages/ResultPage.tsx>) · `ResultPage`
+- [front-deploy/src/types/prediction.ts](<../../front-deploy/src/types/prediction.ts>) · `PredictionRequest` · `PredictionResponse` · `LocationsResponse` · `ResultState` · `FormState` · `FieldErrors`
+- [front-deploy/src/utils/formatPrice.ts](<../../front-deploy/src/utils/formatPrice.ts>) · `formatPrice`
+- [front-deploy/src/utils/validateForm.ts](<../../front-deploy/src/utils/validateForm.ts>) · `intError` · `validateForm` · `toRequest`
+- [repo/backend/app/features.py](<../../repo/backend/app/features.py>) · `feature_columns` · `add_derived_features` · `predict_prices`
+- [repo/backend/app/main.py](<../../repo/backend/app/main.py>) · `lifespan`
+- [repo/backend/app/api/routes/prediction.py](<../../repo/backend/app/api/routes/prediction.py>) · `/health` · `/locations` · `/predict` · `health` · `list_locations` · `predict`
+- [repo/backend/app/core/config.py](<../../repo/backend/app/core/config.py>) · `Settings`
+- [repo/backend/app/schemas/prediction.py](<../../repo/backend/app/schemas/prediction.py>) · `PredictionRequest` · `_clean_location` · `check_floor` · `PredictionResponse` · `LocationsResponse` · `HealthResponse`
+- [repo/backend/app/services/inference.py](<../../repo/backend/app/services/inference.py>) · `ModelService` · `__init__` · `is_loaded` · `load` · `_warn_on_version_mismatch` · `predict` · `predict_price`
+- [repo/backend/app/services/preprocessing.py](<../../repo/backend/app/services/preprocessing.py>) · `get_locations` · `normalize_location` · `build_dataframe`
+- [repo/backend/app/utils/logging_config.py](<../../repo/backend/app/utils/logging_config.py>) · `setup_logging`
+- [repo/backend/tests/conftest.py](<../../repo/backend/tests/conftest.py>) · `client` · `valid_payload`
+- [repo/backend/tests/test_contract.py](<../../repo/backend/tests/test_contract.py>) · `pipeline` · `metrics` · `encoder_categories` · `test_feature_columns_match_pipeline` · `test_allowed_values_exist_in_encoder` · `test_locations_match_encoder` · `test_versions_match` · `test_release_artifact_matches_evaluated_candidate` · `test_golden_sample` · `test_frontend_locations_copy_in_sync`
+- [repo/backend/tests/test_prediction.py](<../../repo/backend/tests/test_prediction.py>) · `test_health` · `test_locations_shape` · `test_predict_happy_path` · `test_predict_missing_field_422` · `test_predict_invalid_enum_422` · `test_predict_unknown_field_422` · `test_predict_area_out_of_range_422` · `test_predict_unknown_location_ok` · `test_predict_location_case_insensitive` · `test_predict_with_new_inputs_and_unknown_balcony`
+- [repo/backend/tests/test_preprocessing.py](<../../repo/backend/tests/test_preprocessing.py>) · `test_normalize_location_known` · `test_normalize_location_unknown_falls_back_to_other` · `test_build_dataframe_matches_training_features`
+- [repo/frontend/src/App.tsx](<../../repo/frontend/src/App.tsx>) · `App`
+- [repo/frontend/src/constants.ts](<../../repo/frontend/src/constants.ts>) · `Furnishing` · `Transaction` · `Ownership` · `Facing` · `AreaType`
+- [repo/frontend/src/api/predictionClient.ts](<../../repo/frontend/src/api/predictionClient.ts>) · `ApiError` · `extractMessage` · `request` · `predictPrice` · `fetchLocations`
+- [repo/frontend/src/components/PredictionForm.tsx](<../../repo/frontend/src/components/PredictionForm.tsx>) · `PredictionForm` · `handleChange` · `handleSubmit`
+- [repo/frontend/src/pages/HomePage.tsx](<../../repo/frontend/src/pages/HomePage.tsx>) · `HomePage`
+- [repo/frontend/src/pages/NotFoundPage.tsx](<../../repo/frontend/src/pages/NotFoundPage.tsx>) · `NotFoundPage`
+- [repo/frontend/src/pages/ResultPage.tsx](<../../repo/frontend/src/pages/ResultPage.tsx>) · `ResultPage`
+- [repo/frontend/src/types/prediction.ts](<../../repo/frontend/src/types/prediction.ts>) · `PredictionRequest` · `PredictionResponse` · `LocationsResponse` · `ResultState` · `FormState` · `FieldErrors`
+- [repo/frontend/src/utils/formatPrice.ts](<../../repo/frontend/src/utils/formatPrice.ts>) · `formatPrice`
+- [repo/frontend/src/utils/validateForm.ts](<../../repo/frontend/src/utils/validateForm.ts>) · `intError` · `validateForm` · `toRequest`
+- [repo/training/cleaning.py](<../../repo/training/cleaning.py>) · `parse_amount` · `parse_area` · `parse_floor` · `clean_raw_dataframe`
+- [repo/training/experiment_features.py](<../../repo/training/experiment_features.py>) · `derive_features` · `build_experiment_preprocessor`
+- [repo/training/phase2.py](<../../repo/training/phase2.py>) · `normalize_text` · `listing_groups` · `review_price_per_sqft` · `prepare_splits` · `sha256` · `main`
+- [repo/training/phase3.py](<../../repo/training/phase3.py>) · `make_regressors` · `configure_target` · `load_training_data` · `evaluate_fold` · `rank_candidates` · `train_candidates` · `main`
+- [repo/training/phase4.py](<../../repo/training/phase4.py>) · `evaluate` · `main`
+- [repo/training/report.py](<../../repo/training/report.py>) · `save_chart` · `write_report` · `bars` · `scatter` · `features` · `page` · `lines` · `chart`
+- [repo/training/tests/test_phase2.py](<../../repo/training/tests/test_phase2.py>) · `make_raw` · `test_duplicate_and_price_changed_listings_stay_in_one_partition_and_fold` · `test_features_keep_unknown_distinct_from_zero_and_exclude_price_inputs`
+- [repo/training/tests/test_phase3.py](<../../repo/training/tests/test_phase3.py>) · `test_log_target_predictions_are_converted_to_inr` · `test_ranking_uses_row_weighted_mae_and_pooled_r2`
+- [tests/demo.cjs](<../../tests/demo.cjs>) · `verify`

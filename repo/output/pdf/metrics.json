@@ -1,0 +1,100 @@
+{
+  "selected": {
+    "model": "random_forest",
+    "features": "building",
+    "target_scale": "log1p",
+    "mae_inr": 3159564.6033565155,
+    "rmse_inr": 68795402.79577465,
+    "r2": 0.033956743331199135,
+    "fold_mae_std_inr": 626325.2359873042
+  },
+  "feature_columns": [
+    "location",
+    "area_sqft",
+    "floor_num",
+    "bathroom",
+    "balcony",
+    "Furnishing",
+    "Transaction",
+    "Ownership",
+    "facing",
+    "bedroom_count",
+    "area_type",
+    "balcony_missing",
+    "city_area_band",
+    "total_floors",
+    "is_top_floor"
+  ],
+  "versions": {
+    "python": "3.12.16",
+    "scikit_learn": "1.9.1",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "joblib": "1.6.0"
+  },
+  "trained_at": "2026-12-02T14:04:22Z",
+  "candidate_sha256": "53fbc8582692218ec481207cceb89d2b441c07a7ebcf0a76a4d018ecfaab7894",
+  "training_data_sha256": "3a2b5d5354e324c0880b3f7596263ee0103c028024afe36d04a1a5eab00b081e",
+  "test_data_sha256": "20916f9dc9844ae4991140d3ded9594fcb289625c86fb85d3d356e7494fc7c24",
+  "rows": {
+    "rows_raw": 187531,
+    "rows_after_exact_deduplication": 68192,
+    "rows_train": 52073,
+    "rows_test": 13016
+  },
+  "holdout": {
+    "mae_inr": 2670065.2937461147,
+    "rmse_inr": 9838870.585930299,
+    "r2": 0.6113982576244978,
+    "median_absolute_error_inr": 1140486.4414285538
+  },
+  "price_bands": [
+    {
+      "band": "Q1",
+      "upper_inr": 3700000.0,
+      "rows": 2648,
+      "mae_inr": 853016.4974606736
+    },
+    {
+      "band": "Q2",
+      "upper_inr": 5500000.0,
+      "rows": 2688,
+      "mae_inr": 1016029.7611956975
+    },
+    {
+      "band": "Q3",
+      "upper_inr": 7559999.999999999,
+      "rows": 2475,
+      "mae_inr": 1279677.1123165963
+    },
+    {
+      "band": "Q4",
+      "upper_inr": 12500000.0,
+      "rows": 2609,
+      "mae_inr": 2187114.5076168175
+    },
+    {
+      "band": "Q5",
+      "upper_inr": 800000000.0,
+      "rows": 2596,
+      "mae_inr": 8047115.399335009
+    }
+  ],
+  "golden": {
+    "input": {
+      "location": "new-delhi",
+      "area_sqft": 1200.0,
+      "area_type": "carpet",
+      "bedroom_count": 3,
+      "floor_num": 5,
+      "total_floors": 10,
+      "bathroom": 2,
+      "balcony": 1,
+      "furnishing": "Semi-Furnished",
+      "transaction": "Resale",
+      "ownership": "Freehold",
+      "facing": "East"
+    },
+    "prediction": 14993247.52
+  }
+}
